@@ -8,6 +8,41 @@ The firmware uses the Apache MyNewt embedded OS as its kernel on the STM32L151 M
  
 # Hardware
 
+## W_BASEV2 PCB:
+
+Core functionalities
+ - STM32L151CC
+ - radio Lora SX1272 + PCB antenna for nominal 868Mhz operation (EU/RU/IN ISM bands)
+ - accelerometer ST LIS2DE12
+ - altimeter (temperature+ air pressure) ST LPS22HB
+ - microphone I2S
+ - photoresistor (light level)
+ - 2 LEDs (nominally 1 red, 1 green)
+ - slide power switch (revB only)
+ - hall effect MCU reset (rev C only)
+
+ Connectors:
+ - 1x 2 pin header for battery (no LDO, direct 2.4-3.6V DC)
+ - 1x 3 pin header Vcc/Gnd/GPIO with MOSFET drive output PWM for speaker
+ - 1x 3 pin header Gnd/led1/led2 duplicating the IOs used for the 2 LEDs
+ - 2x 3 pin header Vcc/Gnd/GPIO input/output
+ - connecteur 4x2mm (type Grove) for serial port (Vcc control by GPIO/MOSFET)
+ - connecteur 4x2mm (type Grove) for I2C (Vcc control by GPIO/MOSFET)
+
+## Case
+- Holds card + 1x AA 3.3V Lithium  with cable/header
+- space to allow daughtercard (on top of main card)
+- watertight (IP65 in theory) due to integrated silicon o-ring
+- comes with 4x screws
+- clip-on wall support
+
+## Power
+
+The cards must be powered with a nominal 3.3V DC input capable of up to 60mA (peak). In practise anything between 2.4V and 3.6V is good.
+
+Recommended Battery (to fit the case):
+ - AA sized lithium LiSOCl2 2400mAh with 10cm cable+connector JST female
+
 ## tindie store
 [Here you can buy the wyres w_baseV2 cards as well as the case, support and battery.](https://wwww.tindie.com)
 
