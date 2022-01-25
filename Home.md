@@ -88,13 +88,39 @@ If the board is already powered by its power in connector, do not connect power 
 - [web page to generate and send DL config/actions]()
 
 ## Getting started
-- hw
-- building iocontrol targets firmware (on PC or in the docker image)
-- flashing card
-- config (lora) and connecting to TTN example
-- using iocontrol to add IO (button+relay heating control example)
-- going further 
-	- building your own app-generic module
-	- adding a sensor driver
+### hw
+- connect up your st-link or whatever, and check st-util.exe can connect to the STM32 target
+
+### build firmware
+- building basic iocontrol target firmware (on PC or in the docker image)
+See the readme in this project; but essentially:
+```
+> hex_maker.bat wbasev2_io_eu868_none_dev
+```
+The target name references a directory in ./targets which contains the config files that set specific config for this target. By convention we name the target as <card type>_<app type>_<lora frequency band>_<daughter card type>_<dev or prod build> but this is just a convention - the config files in the ./target/<targetname> directory are what defines the contents of the build!
+
+Note that if you add a target, then you must also add it to the ./mfgs directory for newt to be able to build it. See the MyNewt doc for details...
+
+### flashing card
+
+Using st_util.exe, load the ./built/current.hex, and program it to the target. After programming, disconnect and the LEDs will flash.
+
+First time, not much more will happen as the configuration is empty and the code goes into 'stock' mode.
+
+### config (lora) and connecting to TTN example
+
+Generate a config hex file using the tool with minimally a lora devEUI. Again, use st-util to flash this hex (which actually goes into the EEPROM memory space) to setup an initial valid config. 
+
+If you don't set the appKey with the config tool, then it will default to 001122...EEFF
+
+If you use a revB W_basev2 card, make sure to pass the config parameter -c 0402 01 so that the lora code operates the RF switch correctly.
+
+### using iocontrol to add IO (button+relay heating control example)
+
+See the readme in the iocontrol modio module about how to create a config to define the use and operation of the GPIO lines.
+
+### going further 
+- building your own app-generic module
+- adding a sensor driver
 
 
