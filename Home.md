@@ -4,7 +4,7 @@ This project lets you use a Wyres hardware card using LoRa to create a connected
 
 The project can be built to use one of 3 wyres cards: the original w_proto card, and the 2 versions of the production w_basev2 card (revB, revC). see the 'hardware' section for more info about the cards.
 
-The firmware uses the Apache MyNewt embedded OS as its kernel on the STM32L151 MCU.
+The firmware uses the [Apache MyNewt embedded OS](https://mynewt.apache.org/) as its kernel on the STM32L151 MCU. It is recommended that you have a read through the mynewt docs, in particular to understand the structure of a mynewt application like this one and the operation of the 'newt' build tool (replacement for make)
  
 # Hardware
 
@@ -61,6 +61,25 @@ The board schemas and BOM can be found in the ['hardware' project here on github
 - [generic tools and driver library for mynewt/wyres hw](https://github.com/wyres/mynewt-generic-base)
 - [generic application base library](https://github.com/wyres/mynewt-generic-app)
 - [io controller application](https://github.com/wyres/mynewt_app_iocontrol)
+
+## Connecting the cards to ST-Link or other flash/debug tool
+
+The w_proto card has directly a 20 pin thru-hole header which can directly take the ribbon cable connector. Either solder in a 20 pin header, or just hold it in while flashing...
+
+The w_basev2 cards have a 5 position 0.1" spaced pad layout labelled as CN1 on the back of the card for the essential SWD connections (as there is no space for a 20 pin header!). 2 options:
+ - solder a 5 pin straight header to these pads to connect jumper wires
+ - use a 5 way push-pin clip such as [this one](https://www.aliexpress.com/item/1005001409579446.html?spm=a2g0o.productlist.0.0.752a2117lgZPP1&algo_pvid=cb71e462-d967-4dfa-a387-f3c9e0dd6892&algo_exp_id=cb71e462-d967-4dfa-a387-f3c9e0dd6892-16&pdp_ext_f=%7B%22sku_id%22%3A%2212000021128795876%22%7D&pdp_pi=-1%3B11.5%3B-1%3B-1%40salePrice%3BUSD%3Bsearch-mainSearch) to clip to the card temporarily
+
+Pad connections (looking at read of board, attenna to the top, CN1 is at the left, from pin 1 (top pad) going down to pin 5 (bottom pad)
+- SWDIO
+- SWDCLK
+- Vcc in (3.3V)
+- Gnd
+- Reset
+
+If the board is already powered by its power in connector, do not connect power to Vcc. The Reset pin is optional.
+
+(photo of w_basev2 with clip)
 
 ## Backend server
 
